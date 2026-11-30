@@ -2875,16 +2875,22 @@
     }
 
     let voice1Played = false;
+    let bootVoiceSeq = 0;
     function playTawaVoice(slotNum) {
       const src = voiceUrls[slotNum];
       if (!src) return;
+      // Always stop any currently playing boot voice so rapid clicks never overlap voices
+      stopBootAudio();
+      const mySeq = ++bootVoiceSeq;
       try {
-        window.__AGY_BOOT_AUDIOS__ = Array.isArray(window.__AGY_BOOT_AUDIOS__) ? window.__AGY_BOOT_AUDIOS__ : [];
-        // Let previous system voice's ethereal reverb/delay tail fade out naturally instead of hard-clipping
+        window.__AGY_BOOT_AUDIOS__ = [];
         const audio = new Audio(src);
         audio.volume = 0.94;
+        window.__AGY_BOOT_AUDIO__ = audio;
+        window.__AGY_BOOT_AUDIOS__.push(audio);
         const cleanup = () => {
           try {
+            audio.pause();
             audio.removeAttribute('src');
             audio.load();
           } catch (e) {}
@@ -2900,14 +2906,14 @@
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.then === 'function') {
           playPromise.then(() => {
+            if (mySeq !== bootVoiceSeq) {
+              cleanup();
+              return;
+            }
             if (slotNum === 1) voice1Played = true;
-            window.__AGY_BOOT_AUDIO__ = audio;
-            window.__AGY_BOOT_AUDIOS__.push(audio);
           }).catch(cleanup);
         } else {
           if (slotNum === 1) voice1Played = true;
-          window.__AGY_BOOT_AUDIO__ = audio;
-          window.__AGY_BOOT_AUDIOS__.push(audio);
         }
       } catch (e) {}
     }
@@ -3117,19 +3123,26 @@
       if (!voice1Played) playTawaVoice(1);
     }, 2600));
 
+    let grantTriggered = false;
+    let confirmTriggered = false;
+
     document.getElementById('agy-btn-grant').addEventListener('click', (e) => {
-      if (currentStage !== 1) return;
+      if (currentStage !== 1 || grantTriggered) return;
+      grantTriggered = true;
+      e.currentTarget.disabled = true;
       e.currentTarget.classList.add('triggered');
       playClickSfx(680, 0.06, 0.05);
-      triggerFxBurst(30, 1.0, 2);
       if (!voice1Played) playTawaVoice(1);
+      triggerFxBurst(30, 1.0, 2);
       const st1 = document.getElementById('agy-stage-1');
       window.__AGY_BOOT_TIMERS__.push(setTimeout(() => st1 && st1.classList.add('wipe-out'), 240));
       window.__AGY_BOOT_TIMERS__.push(setTimeout(() => showStage(2, true), 580));
     });
 
     document.getElementById('agy-btn-confirm').addEventListener('click', (e) => {
-      if (currentStage !== 2) return;
+      if (currentStage !== 2 || confirmTriggered) return;
+      confirmTriggered = true;
+      e.currentTarget.disabled = true;
       e.currentTarget.classList.add('triggered');
       playClickSfx(820, 0.06, 0.05);
       triggerFxBurst(36, 1.15, 2);
@@ -4987,7 +5000,7 @@
         syncModeButtons('video');
         if (wpToggle) wpToggle.checked = true;
         if (uploadStatus) {
-          uploadStatus.textContent = hasVid ? '' : 'Hãy chọn Furina Live hoặc một Video đã lưu bên dưới';
+          uploadStatus.textContent = hasVid ? '' : 'Hãy chọn Gemini-chan Live hoặc một Video đã lưu bên dưới';
         }
         renderPresetsSection();
       });

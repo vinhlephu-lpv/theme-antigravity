@@ -30,8 +30,8 @@ Hệ thống vận hành theo mô hình hai lớp tách biệt nhằm giữ ổn
   - `Eclipse Chrono Live` — Đồng hồ thiên thể Nhật Thực & Quỹ đạo trăng (Đen Obsidian – Vàng Hổ Phách – Hồng Đỏ).
   - `Cyber Matrix Live` — Lõi lượng tử Lục Giác & Radar LiDAR (Xanh Ngọc – Bạc Hà).
   - Tự đồng tâm chuẩn xác theo vùng chat, tự giảm độ sáng theo thanh `Dim`, và tự tạm dừng animation khi ẩn cửa sổ.
-- **Preset đa dạng đi kèm:** `Reincarnation Nexus I`, `WLOP Cosmic`, `Midnight Obsidian`, cùng 2 nền video MP4 động `Gemini-chan Live` và `Furina Live`.
-- **Random không trùng lặp (Fisher-Yates Shuffle-Bag):** Tự động đổi 1 trong 7 nền có hình/hiệu ứng mỗi lần mở app (đi hết đủ vòng không lặp lại) + nút **🎲 Đổi nền ngẫu nhiên** ngay trong **Custom Theme Studio**.
+- **Preset đa dạng đi kèm:** `Reincarnation Nexus I`, `WLOP Cosmic`, `Midnight Obsidian`, cùng nền video MP4 động `Gemini-chan Live`.
+- **Random không trùng lặp (Fisher-Yates Shuffle-Bag):** Tự động đổi 1 trong 6 nền có hình/hiệu ứng mỗi lần mở app (đi hết đủ vòng không lặp lại) + nút **🎲 Đổi nền ngẫu nhiên** ngay trong **Custom Theme Studio**.
 - **Màn hình khởi động (Boot HUD) 7 lớp & Canvas 60fps:**
   - 4 chế độ hạt nền xoay vòng không trùng (`Starfield Warp`, `Neural Constellation`, `Aether Rain`, `Cosmic Spiral`), vụ nổ năng lượng khi bấm nút, xoáy nạp logo `SYNC 00% → 100%`, vòng xác thực 7 lớp và bước nhảy không gian Hyperspace.
   - Đi kèm bộ **4 giọng hệ thống Tiếng Anh** có xử lý stereo delay + reverb pha lê (tự phát câu đầu khi mở app).
